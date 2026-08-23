@@ -1,0 +1,66 @@
+common:
+  initial_capital: 100000
+  commission: 0.001
+  start_date: "2024-04-01"
+  end_date: "auto"
+  stock_universe: sp500
+
+data:
+  cache_dir: "data/cache"
+  db_path: "data/cache/market_data.db"
+  batch_size: 25
+  download_delay: 3
+  period_years: 2
+
+alpha_foundry:
+  enabled: true
+  name: "AlphaFoundry 多因子选股"
+  factor_weights:
+    value: 0.25
+    profitability: 0.25
+    investment: 0.25
+    momentum: 0.25
+  top_n: 50
+  max_positions: 50
+  max_buy_per_day: 5
+  rebalance_days: 20
+  stop_loss_pct: -15
+  take_profit_pct: 50
+  max_hold_days: 60
+
+rps_screener:
+  enabled: true
+  name: "Quant-Trade RPS 选股"
+  rps_periods: [20, 60, 120]
+  rps_threshold: 85
+  max_positions: 5
+  max_buy_per_day: 3
+  stop_loss_pct: -10
+  take_profit_pct: 30
+  trailing_stop_pct: 10
+  max_hold_days: 25
+  min_hold_days: 3
+  use_macd_exit: true
+  macd_fast: 12
+  macd_slow: 26
+  macd_signal: 9
+
+minervini:
+  enabled: true
+  name: "Minervini 趋势模板选股"
+  sma_periods: [50, 150, 200]
+  rps_threshold: 70
+  min_above_low_pct: 30
+  max_from_high_pct: 25
+  max_positions: 10
+  max_buy_per_day: 3
+  stop_loss_pct: 7
+  risk_reward_ratio: 2.0
+  max_hold_days: 40
+
+report:
+  output_dir: "output"
+  generate_charts: true
+  generate_excel: true
+  generate_html: true
+  dpi: 150

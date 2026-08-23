@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.pkl
+*.log
+.venv/
+venv/
+env/
+output/
+data/cache/
+.env
+*.egg-info/
